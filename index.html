@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>F5A_14_Michael_20260624_CV</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  pointer-events: none;
+}
+
+/* 低干擾科幻背景層 */
+.bg-tech {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  background: radial-gradient(ellipse at center, #0d1633 0%, #070c1b 100%);
+  transition: background 0.5s ease;
+}
+body.light-mode .bg-tech {
+  background: radial-gradient(ellipse at center, #d8e4fc 0%, #f0f4fc 100%);
+}
+.tech-line {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(70, 140, 220, 0.12), transparent);
+  animation: slowFlow 35s linear infinite;
+}
+.line-1 { top: 15%; animation-delay: 0s; }
+.line-2 { top: 40%; animation-delay: -12s; }
+.line-3 { top: 70%; animation-delay: -24s; }
+@keyframes slowFlow {
+  0% { transform: translateX(-40%); opacity: 0; }
+  40% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translateX(40%); opacity: 0; }
+}
+.static-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+body.light-mode .static-star {
+  background: #204070;
+}
+
+/* 回到頂部按鈕 */
+.back-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(80, 160, 240, 0.15);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(80, 160, 240, 0.25);
+  color: #72b8ff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 98;
+}
+body.light-mode .back-top {
+  background: rgba(80, 160, 240, 0.2);
+  color: #204070;
+}
+.back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.back-top:hover {
+  background: rgba(80, 160, 240, 0.25);
+  box-shadow: 0 0 12px rgba(80, 160, 240, 0.2);
+}
+
+/* 複製提示彈窗 */
+.copy-toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 24px;
+  background: rgba(80, 160, 240, 0.85);
+  border-radius: 30px;
+  color: #070c1b;
+  font-weight: bold;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 99;
+}
+.copy-toast.active {
+  opacity: 1;
+}
+
+/* 獎狀燈箱模態框 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 30px;
+}
+.lightbox.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.lightbox-img {
+  max-width: 90%;
+  max-height: 90vh;
+  border-radius: 6px;
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+.lightbox.active .lightbox-img {
+  transform: scale(1);
+}
+.lightbox-close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: #fff;
+  font-size: 36px;
+  cursor: pointer;
+}
+
+/* 全屏開場首屏 */
+.hero-banner {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-frame {
+  position: absolute;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+}
+.frame-1 { width: 550px; height: 550px; top: -280px; right: -180px; border-radius: 50%; }
+.frame-2 { width: 350px; height: 350px; bottom: -130px; left: -90px; border-radius: 50%; }
+.hero-title {
+  font-size: 72px;
+  font-weight: 300;
+  letter-spacing: 7px;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(80, 160, 240, 0.5);
+  z-index: 2;
+}
+body.light-mode .hero-title {
+  color: #121a33;
+  text-shadow: 0 0 6px rgba(80, 160, 240, 0.3);
+}
+.hero-divider {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #72b8ff, transparent);
+  margin: 16px 0;
+}
+.hero-subtext {
+  font-size: 19px;
+  color: #b8d4f7;
+  letter-spacing: 1.5px;
+}
+body.light-mode .hero-subtext {
+  color: #204070;
+}
+.scroll-tip {
+  position: absolute;
+  bottom: 60px;
+  font-size: 14px;
+  color: #84a8d8;
+  animation: bounce 2.2s ease-in-out infinite;
+}
+body.light-mode .scroll-tip {
+  color: #406090;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* 導航欄 */
+.navbar {
+  width: 100%;
+  background: rgba(14, 22, 44, 0.65);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(70, 140, 220, 0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+<!DOCTYPE html>
+<html lang="zh-MO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>黃梓謙 WONG CHI HIM Personal Portfolio Website</title>
+  <style>
+/* 全域基礎重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+}
+ul {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  color: #fff;
+}
+body {
+  background-color: #070c1b;
+  color: #e6edf9;
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+body.light-mode {
+  background-color: #f0f4fc;
+  color: #121a33;
+}
+
+/* 全域滑動進度條（頁頂） */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #5098e6, #ffc2dd);
+  z-index: 999;
+}
+
+/* 主題切換按鈕 */
+.theme-switch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(80, 160, 240, 0.25);
+  background: rgba(80, 160, 240, 0.15);
+  backdrop-filter: blur(6px);
+  color: #72b8ff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+body.light-mode .theme-switch {
+  background: rgba(80, 160, 240, 0.25);
+  color: #204070;
+}
+.theme-switch:hover {
+  box-shadow: 0 0 10px rgba(80, 160, 240, 0.3);
+}
+
+/* 頁面載入遮罩動畫 */
+.load-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #070c1b;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease;
+}
+body.light-mode .load-mask {
+  background: #f0f4fc;
+}
+.load-text {
+  font-size: 32px;
+  color: #72b8ff;
+  letter-spacing: 4px;
+}
+.load-hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 低干擾科幻背景層 */
+.bg-tech {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  background: radial-gradient(ellipse at center, #0d1633 0%, #070c1b 100%);
+  transition: background 0.5s ease;
+}
+body.light-mode .bg-tech {
+  background: radial-gradient(ellipse at center, #d8e4fc 0%, #f0f4fc 100%);
+}
+.tech-line {
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(70, 140, 220, 0.12), transparent);
+  animation: slowFlow 35s linear infinite;
+}
+.line-1 { top: 15%; animation-delay: 0s; }
+.line-2 { top: 40%; animation-delay: -12s; }
+.line-3 { top: 70%; animation-delay: -24s; }
+@keyframes slowFlow {
+  0% { transform: translateX(-40%); opacity: 0; }
+  40% { opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translateX(40%); opacity: 0; }
+}
+.static-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+body.light-mode .static-star {
+  background: #204070;
+}
+
+/* 回到頂部按鈕 */
+.back-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(80, 160, 240, 0.15);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(80, 160, 240, 0.25);
+  color: #72b8ff;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 98;
+}
+body.light-mode .back-top {
+  background: rgba(80, 160, 240, 0.2);
+  color: #204070;
+}
+.back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.back-top:hover {
+  background: rgba(80, 160, 240, 0.25);
+  box-shadow: 0 0 12px rgba(80, 160, 240, 0.2);
+}
+
+/* 複製提示彈窗 */
+.copy-toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 24px;
+  background: rgba(80, 160, 240, 0.85);
+  border-radius: 30px;
+  color: #070c1b;
+  font-weight: bold;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 99;
+}
+.copy-toast.active {
+  opacity: 1;
+}
+
+/* 獎狀燈箱模態框 */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 30px;
+}
+.lightbox.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.lightbox-img {
+  max-width: 90%;
+  max-height: 90vh;
+  border-radius: 6px;
+  transform: scale(0.8);
+  transition: transform 0.3s ease;
+}
+.lightbox.active .lightbox-img {
+  transform: scale(1);
+}
+.lightbox-close {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  color: #fff;
+  font-size: 36px;
+  cursor: pointer;
+}
+
+/* 全屏開場首屏 */
+.hero-banner {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-frame {
+  position: absolute;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+}
+.frame-1 { width: 550px; height: 550px; top: -280px; right: -180px; border-radius: 50%; }
+.frame-2 { width: 350px; height: 350px; bottom: -130px; left: -90px; border-radius: 50%; }
+.hero-title {
+  font-size: 72px;
+  font-weight: 300;
+  letter-spacing: 7px;
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(80, 160, 240, 0.5);
+  z-index: 2;
+}
+body.light-mode .hero-title {
+  color: #121a33;
+  text-shadow: 0 0 6px rgba(80, 160, 240, 0.3);
+}
+.hero-divider {
+  width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #72b8ff, transparent);
+  margin: 16px 0;
+}
+.hero-subtext {
+  font-size: 19px;
+  color: #b8d4f7;
+  letter-spacing: 1.5px;
+}
+body.light-mode .hero-subtext {
+  color: #204070;
+}
+.scroll-tip {
+  position: absolute;
+  bottom: 60px;
+  font-size: 14px;
+  color: #84a8d8;
+  animation: bounce 2.2s ease-in-out infinite;
+}
+body.light-mode .scroll-tip {
+  color: #406090;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* 導航欄 */
+.navbar {
+  width: 100%;
+  background: rgba(14, 22, 44, 0.65);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(70, 140, 220, 0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 5%;
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  gap: 20px;
+}
+body.light-mode .navbar {
+  background: rgba(220, 230, 250, 0.7);
+  border-bottom: 1px solid rgba(80, 160, 240, 0.25);
+}
+.nav-title {
+  color: #fff;
+  font-size: 22px;
+}
+body.light-mode .nav-title {
+  color: #121a33;
+}
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-menu {
+  display: flex;
+  gap: 28px;
+}
+.nav-menu a {
+  color: #b8d4f7;
+  transition: 0.25s ease;
+}
+body.light-mode .nav-menu a {
+  color: #204070;
+}
+.nav-menu a:hover {
+  color: #fff;
+  text-shadow: 0 0 6px rgba(80, 160, 240, 0.4);
+}
+body.light-mode .nav-menu a:hover {
+  color: #5098e6;
+}
+
+/* 全域區塊通用樣式 */
+.section {
+  padding: 60px 5%;
+}
+.dark-bg {
+  background: rgba(16, 26, 50, 0.35);
+  backdrop-filter: blur(3px);
+  border-radius: 12px;
+  padding: 40px 5%;
+  margin: 30px 0;
+}
+body.light-mode .dark-bg {
+  background: rgba(200, 220, 250, 0.4);
+}
+.section h2 {
+  color: #d0e4fc;
+  margin-bottom: 24px;
+  border-left: 5px solid #5098e6;
+  padding-left: 12px;
+}
+body.light-mode .section h2 {
+  color: #121a33;
+}
+
+/* 個人資訊區塊 */
+.intro-section {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(90deg, rgba(26, 48, 90, 0.3), rgba(40, 72, 124, 0.25));
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  margin: 30px 5%;
+  padding: 50px;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+}
+body.light-mode .intro-section {
+  background: linear-gradient(90deg, rgba(180, 210, 250, 0.4), rgba(200, 225, 255, 0.3));
+}
+.avatar-box img {
+  border-radius: 8px;
+  border: 3px solid #5098e6;
+  box-shadow: 0 0 12px rgba(80, 160, 240, 0.25);
+  width: 180px;
+  height: auto;
+  object-fit: cover;
+}
+.info-text h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+  color: #fff;
+}
+body.light-mode .info-text h1 {
+  color: #121a33;
+}
+.info-text p {
+  margin: 8px 0;
+  font-size: 17px;
+  color: #c0d8f5;
+}
+body.light-mode .info-text p {
+  color: #203050;
+}
+.academic-tag {
+  display: inline-block;
+  margin-top: 15px;
+  background: rgba(80, 160, 240, 0.12);
+  color: #94c8f7;
+  border: 1px solid #5098e6;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+body.light-mode .academic-tag {
+  background: rgba(80, 160, 240, 0.2);
+  color: #204070;
+}
+
+/* 文字段落 */
+.text-block p {
+  line-height: 1.8;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #c0d8f5;
+}
+body.light-mode .text-block p {
+  color: #203050;
+}
+
+/* 個人特質標籤 */
+.trait-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+}
+.trait-tag {
+  padding: 8px 18px;
+  border: 1px solid #5098e6;
+  border-radius: 30px;
+  color: #94c8f7;
+  background: rgba(80, 160, 240, 0.1);
+}
+body.light-mode .trait-tag {
+  color: #204070;
+  background: rgba(80, 160, 240, 0.18);
+}
+
+/* 技能雙欄布局 + 動態進度條 */
+.skill-container {
+  display: flex;
+  gap: 60px;
+}
+.skill-column li {
+  margin: 10px 0;
+  font-size: 16px;
+  padding-left: 16px;
+  position: relative;
+  color: #c0d8f5;
+}
+body.light-mode .skill-column li {
+  color: #203050;
+}
+.skill-column li::before {
+  content: "•";
+  color: #5098e6;
+  position: absolute;
+  left: 0;
+}
+.skill-progress-wrap {
+  margin-top: 30px;
+}
+.progress-item {
+  margin-bottom: 22px;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #b8d4f7;
+  font-size: 16px;
+}
+body.light-mode .progress-label {
+  color: #204070;
+}
+.progress-bg {
+  width: 100%;
+  height: 10px;
+  background: rgba(80,160,240,0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+body.light-mode .progress-bg {
+  background: rgba(80,160,240,0.2);
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg,#5098e6,#72b8ff);
+  border-radius: 99px;
+  width: 0;
+  transition: width 1.2s ease-out;
+}
+
+/* 經歷卡片 */
+.exp-card {
+  background: rgba(14, 24, 46, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+}
+body.light-mode .exp-card {
+  background: rgba(200, 220, 250, 0.45);
+}
+.exp-card h3 {
+  color: #94c8f7;
+  margin-bottom: 10px;
+}
+body.light-mode .exp-card h3 {
+  color: #204070;
+}
+.exp-card h4 {
+  margin: 20px 0 10px;
+  color: #b0d4f5;
+}
+body.light-mode .exp-card h4 {
+  color: #305080;
+}
+.exp-card li {
+  line-height: 1.7;
+  margin: 6px 0;
+  padding-left: 18px;
+  position: relative;
+  color: #c0d8f5;
+}
+body.light-mode .exp-card li {
+  color: #203050;
+}
+.exp-card li::before {
+  content: "-";
+  color: #5098e6;
+  position: absolute;
+  left: 0;
+}
+
+/* 教育區塊 */
+.edu-content p {
+  margin: 10px 0;
+  font-size: 17px;
+  color: #c0d8f5;
+}
+body.light-mode .edu-content p {
+  color: #203050;
+}
+
+/* 升學志向卡片 */
+.plan-card {
+  background: rgba(14, 24, 46, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 28px;
+  border-radius: 10px;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+  margin-top: 20px;
+}
+body.light-mode .plan-card {
+  background: rgba(200, 220, 250, 0.45);
+}
+.plan-card h3 {
+  color: #94c8f7;
+  margin-bottom: 12px;
+}
+body.light-mode .plan-card h3 {
+  color: #204070;
+}
+.plan-card p {
+  line-height: 1.8;
+  font-size: 16px;
+  color: #c0d8f5;
+}
+body.light-mode .plan-card p {
+  color: #203050;
+}
+
+/* 獎狀區域 */
+.cert-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.cert-item {
+  background: rgba(14, 24, 46, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+body.light-mode .cert-item {
+  background: rgba(200, 220, 250, 0.45);
+}
+.cert-item:hover {
+  transform: translateY(-5px);
+  border-color: #72b8ff;
+  box-shadow: 0 0 14px rgba(80, 160, 240, 0.22);
+}
+.cert-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  border: none;
+}
+.cert-desc {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 15px;
+  color: #b8d4f7;
+}
+body.light-mode .cert-desc {
+  color: #204070;
+}
+
+/* Contact Me 聯絡卡片 */
+.contact-section {
+  padding: 60px 5%;
+}
+.contact-card {
+  background: rgba(24, 26, 38, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 45px;
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid rgba(240, 170, 210, 0.16);
+}
+body.light-mode .contact-card {
+  background: rgba(230, 225, 240, 0.6);
+}
+.contact-title {
+  font-size: 48px;
+  color: #ffc2dd;
+  margin-bottom: 16px;
+}
+body.light-mode .contact-title {
+  color: #b05080;
+}
+.contact-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffc2dd, #b4d8ff);
+  margin-bottom: 40px;
+}
+.contact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(240, 170, 210, 0.16);
+}
+.contact-label {
+  font-size: 24px;
+  color: #ffb8d6;
+}
+body.light-mode .contact-label {
+  color: #b05080;
+}
+.contact-value-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.contact-value {
+  font-size: 22px;
+  color: #ffffff;
+}
+body.light-mode .contact-value {
+  color: #121a33;
+}
+.contact-location {
+  color: #ffb8d6;
+}
+body.light-mode .contact-location {
+  color: #b05080;
+}
+/* 複製郵箱按鈕 */
+.copy-email-btn {
+  padding: 6px 14px;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid #ffb8d6;
+  background: transparent;
+  color: #ffc2dd;
+  cursor: pointer;
+  transition: 0.25s;
+}
+body.light-mode .copy-email-btn {
+  color: #b05080;
+}
+.copy-email-btn:hover {
+  background: rgba(255, 184, 214, 0.15);
+}
+.contact-btn-wrap {
+  text-align: center;
+  margin-top: 45px;
+}
+.contact-email-btn {
+  display: inline-block;
+  padding: 18px 60px;
+  font-size: 24px;
+  font-weight: 500;
+  color: #0a0e1f;
+  background: linear-gradient(90deg, #ffd0e4, #c0e0ff);
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(255, 180, 220, 0.25);
+  transition: all 0.3s ease;
+}
+.contact-email-btn:hover {
+  box-shadow: 0 0 26px rgba(180, 220, 255, 0.38);
+  transform: scale(1.03);
+}
+
+/* 頁尾 */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  background: rgba(10, 14, 28, 0.7);
+  border-top: 1px solid rgba(70, 140, 220, 0.18);
+  color: #84a8d8;
+  margin-top: 40px;
+}
+body.light-mode footer {
+  background: rgba(200, 220, 250, 0.5);
+  color: #305080;
+}
+
+/* 手機響應式調整 */
+@media(max-width:768px){
+  .hero-title {
+    font-size: 42px;
+    letter-spacing: 4px;
+  }
+  .intro-section {
+    flex-direction: column;
+    text-align: center;
+    margin: 20px 2%;
+  }
+  .skill-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-menu {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .info-text h1 {
+    font-size: 30px;
+  }
+  .cert-container {
+    grid-template-columns: 1fr;
+  }
+  .hero-frame {
+    display: none;
+  }
+  .contact-card {
+    padding: 25px;
+  }
+  .contact-title {
+    font-size: 32px;
+  }
+  .contact-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .contact-label, .contact-value {
+    font-size: 18px;
+  }
+  .contact-value-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .contact-email-btn {
+    padding: 14px 40px;
+    font-size: 18px;
+  }
+  .back-top {
+    width: 42px;
+    height: 42px;
+    bottom: 25px;
+    right: 25px;
+  }
+  .trait-wrap {
+    justify-content: center;
+  }
+}
+  </style>
+</head>
+<body>
+<!-- 全域滑動進度條 -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- 獎狀燈箱 -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightClose">×</span>
+  <img class="lightbox-img" id="lightImg" src="" alt="Award Preview">
+</div>
+
+<!-- 複製成功提示彈窗 -->
+<div class="copy-toast" id="copyToast">Email copied to clipboard!</div>
+
+<!-- 頁面載入遮罩 -->
+<div class="load-mask" id="loadMask">
+  <div class="load-text">Loading Portfolio...</div>
+</div>
+
+<!-- 低干擾背景層（視差對象） -->
+<div class="bg-tech" id="bgLayer">
+  <div class="tech-line line-1"></div>
+  <div class="tech-line line-2"></div>
+  <div class="tech-line line-3"></div>
+  <div class="static-star" style="top: 12%; left: 8%;"></div>
+  <div class="static-star" style="top: 33%; left: 92%;"></div>
+  <div class="static-star" style="top: 55%; left: 14%;"></div>
+  <div class="static-star" style="top: 78%; left: 86%;"></div>
+  <div class="static-star" style="top: 42%; left: 48%;"></div>
+</div>
+
+<!-- 回到頂部按鈕 -->
+<a href="#" class="back-top" id="backTop">↑</a>
+
+<!-- 全屏開場首屏 -->
+<section class="hero-banner">
+  <div class="hero-frame frame-1"></div>
+  <div class="hero-frame frame-2"></div>
+
+  <h1 class="hero-title">黃梓謙 WONG CHI HIM</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-subtext">Hi! I am WONG CHI HIM. Welcome to my sci-fi personal portfolio website</p>
+
+  <div class="scroll-tip">Scroll down to explore ↓</div>
+</section>
+
+<!-- 導航欄（新增主題切換按鈕） -->
+<nav class="navbar">
+  <h2 class="nav-title">黃梓謙 WONG CHI HIM Personal Resume</h2>
+  <div class="nav-wrap">
+    <ul class="nav-menu">
+      <li><a href="#intro">Personal Info</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#edu">Study Plan</a></li>
+      <li><a href="#certificates">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-switch" id="themeBtn">🌓</button>
+  </div>
+</nav>
+
+<!-- 個人資訊區塊 -->
+<section id="intro" class="section intro-section">
+  <div class="avatar-box">
+    <img src="https://i.postimg.cc/y8MsgjBR/IMG-8689.jpg" alt="黃梓謙 WONG CHI HIM profile photo">
+  </div>
+  <div class="info-text">
+    <h1>黃梓謙 WONG CHI HIM</h1>
+    <p>📍 Macau, China </p>
+    <p>📞 68576895</p>
+    <p>📧 michaelwong5142@gmail.com</p>
+    <p>🎂 Date of Birth: 14/05/2009</p>
+    <div class="academic-tag">
+      Academic Ranking: Top 30% of whole grade
+    </div>
+  </div>
+</section>
+
+<!-- 自我簡介（精簡重點版）+ 個人特質 -->
+<section id="summary" class="section dark-bg">
+  <h2>Professional Summary</h2>
+  <div class="text-block">
+    <p>I am a disciplined student with strong adaptability and teamwork awareness. I excel in Economics, Accounting, Chinese, English and Portuguese, and maintain top 30% academic ranking in my grade. I am quick to absorb new knowledge and capable of handling heavy academic pressure independently.</p>
+    <p>I serve as class committee member and school basketball team core center, with rich experience in team coordination. I also keep learning economic theories by reading relevant books in spare time, preparing for my future economics-related university major.</p>
+  </div>
+  <div class="trait-wrap">
+    <span class="trait-tag">Self-disciplined</span>
+    <span class="trait-tag">Strong stress resistance</span>
+    <span class="trait-tag">Excellent teamwork</span>
+    <span class="trait-tag">Self-study economics materials</span>
+  </div>
+</section>
+
+<!-- 技能專長（運動補充校隊資訊） -->
+<section id="skills" class="section">
+  <h2>Skills & Abilities</h2>
+  <div class="skill-container">
+    <div class="skill-column">
+      <ul>
+        <li>Fluent trilingual: Chinese / English / Portuguese</li>
+        <li>Full proficiency in Microsoft Office Suite</li>
+        <li>Solid professional knowledge of Accounting & Economics</li>
+        <li>Excellent academic performance in core subjects</li>
+      </ul>
+    </div>
+    <div class="skill-column">
+      <ul>
+        <li>Core center of school basketball team, also play for external amateur club</li>
+        <li>Complete understanding of sports rules and sportsmanship</li>
+        <li>Class management & event coordination experience</li>
+        <li>Venue arrangement and event maintenance work</li>
+      </ul>
+    </div>
+  </div>
+  <!-- 動態進度條：籃球、長跑補充校隊背景 -->
+  <div class="skill-progress-wrap">
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Language (CN/EN/PT)</span>
+        <span>85%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="85"></div>
+      </div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Office Software</span>
+        <span>80%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="80"></div>
+      </div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Economics & Accounting</span>
+        <span>88%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="88"></div>
+      </div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Basketball (School Team Core Center + External Club)</span>
+        <span>90%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="90"></div>
+      </div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Long-distance Running (School Track Team)</span>
+        <span>86%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="86"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 校內經歷 -->
+<section id="experience" class="section dark-bg">
+  <h2>School Experience</h2>
+  <div class="exp-card">
+    <h3>Student | CDSJ5 Macau, China Sep 2012 - Present</h3>
+    <h4>Class Leadership Roles</h4>
+    <ul>
+      <li>Form 4: Portuguese Class Representative. Assisted teachers with homework collection and led classmates in Portuguese oral practice.</li>
+      <li>Form 5: Class Monitor. Managed class affairs, passed information between teachers and students, and organized class activities.</li>
+    </ul>
+    <h4>School Basketball Team</h4>
+    <ul>
+      <li>Cleaned venues, collected rubbish, stored equipment and disinfected surfaces after every match.</li>
+      <li>Helped audiences locate restrooms and concession stands.</li>
+      <li>Improved shooting accuracy through targeted drills and applied coach feedback for continuous progress.</li>
+      <li>Promoted good sportsmanship, respect and fair play among all team members.</li>
+      <li>Recorded daily training progress to track team practice schedules.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 教育背景 + 升學志向 -->
+<section id="edu" class="section">
+  <h2>Education Background & University Study Plan</h2>
+  <div class="edu-content">
+    <p><strong>School:</strong> CDSJ5, Macau, China</p>
+    <p><strong>Expected Graduation:</strong> MAY 2026</p>
+    <p><strong>GCSE Subject:</strong> Economics</p>
+    <p><strong>Academic Performance:</strong> Top 30% of grade. Strong subjects: Economics, Accounting, Chinese, English, Portuguese</p>
+  </div>
+
+  <div class="plan-card">
+    <h3>Future Study Aspiration</h3>
+    <p>I aim to major in Economics at university. I am fascinated by market analysis, financial logic and economic operation, and I keep reading economic publications in spare time to build related knowledge foundation.</p>
+    <p>I plan to pursue undergraduate studies in Taiwan universities, systematically learn professional economic theories and accumulate practical experience in finance and market analysis.</p>
+  </div>
+</section>
+
+<!-- 獎狀證書區（已替換正確圖片+準確說明） -->
+<section id="certificates" class="section dark-bg">
+  <h2>Certificates & Awards</h2>
+  <div class="cert-container">
+    <!-- 1. 籃球比賽 -->
+    <div class="cert-item" data-img="https://i.postimg.cc/jnfx3WhJ/IMG-9148.jpg">
+      <img src='https://i.postimg.cc/jnfx3WhJ/IMG-9148.jpg' alt='Basketball Match Certificate'>
+      <p class="cert-desc">Inter-school Basketball Competition Certificate</p>
+    </div>
+    <!-- 2. 聯合國會議參加證 -->
+    <div class="cert-item" data-img="https://i.postimg.cc/gLhztwK8/IMG-9149.jpg">
+      <img src='https://i.postimg.cc/gLhztwK8/IMG-9149.jpg' alt='UN Conference Participation Certificate'>
+      <p class="cert-desc">Model United Nations Conference Certificate</p>
+    </div>
+    <!-- 3. NCTE測試證 -->
+    <div class="cert-item" data-img="https://i.postimg.cc/0rKyy31c/IMG-9150.jpg">
+      <img src='https://i.postimg.cc/0rKyy31c/IMG-9150.jpg' alt='NCTE Test Certificate'>
+      <p class="cert-desc">NCTE Examination Participation Certificate</p>
+    </div>
+    <!-- 4. NCTE測試證 -->
+    <div class="cert-item" data-img="https://i.postimg.cc/YjLCCVBd/IMG-9151.jpg">
+      <img src='https://i.postimg.cc/YjLCCVBd/IMG-9151.jpg' alt='NCTE Test Certificate'>
+      <p class="cert-desc">NCTE Assessment Certificate</p>
+    </div>
+    <!-- 5. 經濟培訓證 -->
+    <div class="cert-item" data-img="https://i.postimg.cc/8fvpXFbR/IMG-9153.jpg">
+      <img src='https://i.postimg.cc/8fvpXFbR/IMG-9153.jpg' alt='Economic Training Certificate'>
+      <p class="cert-desc">Economic Knowledge Training Certificate</p>
+    </div>
+    <!-- 6. 品德優異獎 -->
+    <div class="cert-item" data-img="https://i.postimg.cc/kDRggZPj/IMG-9155.jpg">
+      <img src='https://i.postimg.cc/kDRggZPj/IMG-9155.jpg' alt='Excellent Moral Conduct Award'>
+      <p class="cert-desc">School Excellent Moral Character Award</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Me 聯絡區塊（新增複製郵箱按鈕） -->
+<section id="contact" class="contact-section">
+  <div class="contact-card">
+    <h2 class="contact-title">Contact Me</h2>
+    <div class="contact-divider"></div>
+
+    <div class="contact-row">
+      <span class="contact-label">Mobile</span>
+      <span class="contact-value">68576895</span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Email</span>
+      <div class="contact-value-wrap">
+        <span class="contact-value">michaelwong5142@gmail.com</span>
+        <button class="copy-email-btn" id="copyBtn">Copy</button>
+      </div>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Location</span>
+      <span class="contact-value contact-location">Macau, China</span>
+    </div>
+
+    <div class="contact-btn-wrap">
+      <a href="mailto:michaelwong5142@gmail.com" class="contact-email-btn">Send Me an Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- 頁尾（自動年份） -->
+<footer>
+  <p>© <span id="autoYear"></span> 黃梓謙 WONG CHI HIM | School ICT Assignment Portfolio Website</p>
+</footer>
+
+<script>
+// 1. 頁面載入動畫
+const loadMask = document.getElementById('loadMask');
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    loadMask.classList.add('load-hide');
+  }, 1200);
+});
+
+// 2. 頂部頁面滑動進度條
+const scrollProgress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const totalHeight = document.body.scrollHeight - window.innerHeight;
+  const percent = (scrollTop / totalHeight) * 100;
+  scrollProgress.style.width = percent + '%';
+});
+
+// 3. 回到頂部按鈕邏輯
+const backTopBtn = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 300){
+    backTopBtn.classList.add('show');
+  }else{
+    backTopBtn.classList.remove('show');
+  }
+});
+backTopBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// 4. Email一鍵複製功能
+const copyBtn = document.getElementById('copyBtn');
+const copyToast = document.getElementById('copyToast');
+const targetMail = "michaelwong5142@gmail.com";
+copyBtn.addEventListener('click', async () => {
+  await navigator.clipboard.writeText(targetMail);
+  copyToast.classList.add('active');
+  setTimeout(() => copyToast.classList.remove('active'), 1800);
+});
+
+// 5. 技能進度條滾動觸發動畫
+const progressBars = document.querySelectorAll('.progress-bar');
+const skillSection = document.getElementById('skills');
+let progressAnimate = false;
+window.addEventListener('scroll', () => {
+  const sectionTop = skillSection.getBoundingClientRect().top;
+  if(sectionTop < window.innerHeight - 100 && !progressAnimate){
+    progressAnimate = true;
+    progressBars.forEach(bar => {
+      const width = bar.dataset.width;
+      bar.style.width = width + '%';
+    })
+  }
+});
+
+// 6. 低幅度滑鼠視差背景（不眼花）
+const bgLayer = document.getElementById('bgLayer');
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX - window.innerWidth / 2) / 80;
+  const y = (e.clientY - window.innerHeight / 2) / 80;
+  bgLayer.style.transform = `translate(${x}px, ${y}px)`;
+})
+
+// 7. 導航平滑滾動
+document.querySelectorAll('.nav-menu a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href');
+    const targetBlock = document.querySelector(targetId);
+    targetBlock.scrollIntoView({
+      behavior: "smooth"
+    });
+  })
+})
+
+// 8. 深色/淺色主題切換
+const themeBtn = document.getElementById('themeBtn');
+const bodyEl = document.body;
+themeBtn.addEventListener('click', ()=>{
+  bodyEl.classList.toggle('light-mode');
+  themeBtn.innerText = bodyEl.classList.contains('light-mode') ? "🌙" : "🌓";
+})
+
+// 9. 獎狀燈箱放大預覽
+const lightbox = document.getElementById('lightbox');
+const lightImg = document.getElementById('lightImg');
+const lightClose = document.getElementById('lightClose');
+const certItems = document.querySelectorAll('.cert-item');
+certItems.forEach(item=>{
+  item.addEventListener('click', ()=>{
+    const imgSrc = item.dataset.img;
+    lightImg.src = imgSrc;
+    lightbox.classList.add('active');
+  })
+})
+// 關閉燈箱
+lightbox.addEventListener('click', (e)=>{
+  if(e.target === lightbox || e.target === lightClose){
+    lightbox.classList.remove('active');
+  }
+})
+// ESC關閉
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') lightbox.classList.remove('active');
+})
+
+// 10. 頁尾自動年份
+document.getElementById('autoYear').innerText = new Date().getFullYear();
+</script>
+</body>
+</html>
+body.light-mode .nav-menu a:hover {
+  color: #5098e6;
+}
+
+/* 全域區塊通用樣式 */
+.section {
+  padding: 60px 5%;
+}
+.dark-bg {
+  background: rgba(16, 26, 50, 0.35);
+  backdrop-filter: blur(3px);
+  border-radius: 12px;
+  padding: 40px 5%;
+  margin: 30px 0;
+}
+body.light-mode .dark-bg {
+  background: rgba(200, 220, 250, 0.4);
+}
+.section h2 {
+  color: #d0e4fc;
+  margin-bottom: 24px;
+  border-left: 5px solid #5098e6;
+  padding-left: 12px;
+}
+body.light-mode .section h2 {
+  color: #121a33;
+}
+
+/* 個人資訊區塊 */
+.intro-section {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: linear-gradient(90deg, rgba(26, 48, 90, 0.3), rgba(40, 72, 124, 0.25));
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  margin: 30px 5%;
+  padding: 50px;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+}
+body.light-mode .intro-section {
+  background: linear-gradient(90deg, rgba(180, 210, 250, 0.4), rgba(200, 225, 255, 0.3));
+}
+.avatar-box img {
+  border-radius: 8px;
+  border: 3px solid #5098e6;
+  box-shadow: 0 0 12px rgba(80, 160, 240, 0.25);
+  width: 180px;
+  height: auto;
+  object-fit: cover;
+}
+.info-text h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+  color: #fff;
+}
+body.light-mode .info-text h1 {
+  color: #121a33;
+}
+.info-text p {
+  margin: 8px 0;
+  font-size: 17px;
+  color: #c0d8f5;
+}
+body.light-mode .info-text p {
+  color: #203050;
+}
+.academic-tag {
+  display: inline-block;
+  margin-top: 15px;
+  background: rgba(80, 160, 240, 0.12);
+  color: #94c8f7;
+  border: 1px solid #5098e6;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+body.light-mode .academic-tag {
+  background: rgba(80, 160, 240, 0.2);
+  color: #204070;
+}
+
+/* 文字段落 */
+.text-block p {
+  line-height: 1.8;
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #c0d8f5;
+}
+body.light-mode .text-block p {
+  color: #203050;
+}
+
+/* 個人特質標籤 */
+.trait-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+}
+.trait-tag {
+  padding: 8px 18px;
+  border: 1px solid #5098e6;
+  border-radius: 30px;
+  color: #94c8f7;
+  background: rgba(80, 160, 240, 0.1);
+}
+body.light-mode .trait-tag {
+  color: #204070;
+  background: rgba(80, 160, 240, 0.18);
+}
+
+/* 技能雙欄布局 + 動態進度條 */
+.skill-container {
+  display: flex;
+  gap: 60px;
+}
+.skill-column li {
+  margin: 10px 0;
+  font-size: 16px;
+  padding-left: 16px;
+  position: relative;
+  color: #c0d8f5;
+}
+body.light-mode .skill-column li {
+  color: #203050;
+}
+.skill-column li::before {
+  content: "•";
+  color: #5098e6;
+  position: absolute;
+  left: 0;
+}
+.skill-progress-wrap {
+  margin-top: 30px;
+}
+.progress-item {
+  margin-bottom: 22px;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #b8d4f7;
+  font-size: 16px;
+}
+body.light-mode .progress-label {
+  color: #204070;
+}
+.progress-bg {
+  width: 100%;
+  height: 10px;
+  background: rgba(80,160,240,0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+body.light-mode .progress-bg {
+  background: rgba(80,160,240,0.2);
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg,#5098e6,#72b8ff);
+  border-radius: 99px;
+  width: 0;
+  transition: width 1.2s ease-out;
+}
+
+/* 經歷卡片 */
+.exp-card {
+  background: rgba(14, 24, 46, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+}
+body.light-mode .exp-card {
+  background: rgba(200, 220, 250, 0.45);
+}
+.exp-card h3 {
+  color: #94c8f7;
+  margin-bottom: 10px;
+}
+body.light-mode .exp-card h3 {
+  color: #204070;
+}
+.exp-card h4 {
+  margin: 20px 0 10px;
+  color: #b0d4f5;
+}
+body.light-mode .exp-card h4 {
+  color: #305080;
+}
+.exp-card li {
+  line-height: 1.7;
+  margin: 6px 0;
+  padding-left: 18px;
+  position: relative;
+  color: #c0d8f5;
+}
+body.light-mode .exp-card li {
+  color: #203050;
+}
+.exp-card li::before {
+  content: "-";
+  color: #5098e6;
+  position: absolute;
+  left: 0;
+}
+
+/* 教育區塊 */
+.edu-content p {
+  margin: 10px 0;
+  font-size: 17px;
+  color: #c0d8f5;
+}
+body.light-mode .edu-content p {
+  color: #203050;
+}
+
+/* 升學志向卡片 */
+.plan-card {
+  background: rgba(14, 24, 46, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 28px;
+  border-radius: 10px;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+  margin-top: 20px;
+}
+body.light-mode .plan-card {
+  background: rgba(200, 220, 250, 0.45);
+}
+.plan-card h3 {
+  color: #94c8f7;
+  margin-bottom: 12px;
+}
+body.light-mode .plan-card h3 {
+  color: #204070;
+}
+.plan-card p {
+  line-height: 1.8;
+  font-size: 16px;
+  color: #c0d8f5;
+}
+body.light-mode .plan-card p {
+  color: #203050;
+}
+
+/* 獎狀區域 */
+.cert-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.cert-item {
+  background: rgba(14, 24, 46, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(70, 140, 220, 0.18);
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+body.light-mode .cert-item {
+  background: rgba(200, 220, 250, 0.45);
+}
+.cert-item:hover {
+  transform: translateY(-5px);
+  border-color: #72b8ff;
+  box-shadow: 0 0 14px rgba(80, 160, 240, 0.22);
+}
+.cert-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  border: none;
+}
+.cert-desc {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 15px;
+  color: #b8d4f7;
+}
+body.light-mode .cert-desc {
+  color: #204070;
+}
+
+/* Contact Me 聯絡卡片 */
+.contact-section {
+  padding: 60px 5%;
+}
+.contact-card {
+  background: rgba(24, 26, 38, 0.6);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 45px;
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid rgba(240, 170, 210, 0.16);
+}
+body.light-mode .contact-card {
+  background: rgba(230, 225, 240, 0.6);
+}
+.contact-title {
+  font-size: 48px;
+  color: #ffc2dd;
+  margin-bottom: 16px;
+}
+body.light-mode .contact-title {
+  color: #b05080;
+}
+.contact-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffc2dd, #b4d8ff);
+  margin-bottom: 40px;
+}
+.contact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(240, 170, 210, 0.16);
+}
+.contact-label {
+  font-size: 24px;
+  color: #ffb8d6;
+}
+body.light-mode .contact-label {
+  color: #b05080;
+}
+.contact-value-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.contact-value {
+  font-size: 22px;
+  color: #ffffff;
+}
+body.light-mode .contact-value {
+  color: #121a33;
+}
+.contact-location {
+  color: #ffb8d6;
+}
+body.light-mode .contact-location {
+  color: #b05080;
+}
+/* 複製郵箱按鈕 */
+.copy-email-btn {
+  padding: 6px 14px;
+  font-size: 15px;
+  border-radius: 6px;
+  border: 1px solid #ffb8d6;
+  background: transparent;
+  color: #ffc2dd;
+  cursor: pointer;
+  transition: 0.25s;
+}
+body.light-mode .copy-email-btn {
+  color: #b05080;
+}
+.copy-email-btn:hover {
+  background: rgba(255, 184, 214, 0.15);
+}
+.contact-btn-wrap {
+  text-align: center;
+  margin-top: 45px;
+}
+.contact-email-btn {
+  display: inline-block;
+  padding: 18px 60px;
+  font-size: 24px;
+  font-weight: 500;
+  color: #0a0e1f;
+  background: linear-gradient(90deg, #ffd0e4, #c0e0ff);
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(255, 180, 220, 0.25);
+  transition: all 0.3s ease;
+}
+.contact-email-btn:hover {
+  box-shadow: 0 0 26px rgba(180, 220, 255, 0.38);
+  transform: scale(1.03);
+}
+
+/* 頁尾 */
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  background: rgba(10, 14, 28, 0.7);
+  border-top: 1px solid rgba(70, 140, 220, 0.18);
+  color: #84a8d8;
+  margin-top: 40px;
+}
+body.light-mode footer {
+  background: rgba(200, 220, 250, 0.5);
+  color: #305080;
+}
+
+/* 手機響應式調整 */
+@media(max-width:768px){
+  .hero-title {
+    font-size: 42px;
+    letter-spacing: 4px;
+  }
+  .intro-section {
+    flex-direction: column;
+    text-align: center;
+    margin: 20px 2%;
+  }
+  .skill-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .nav-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-menu {
+    gap: 12px;
+    font-size: 14px;
+  }
+  .info-text h1 {
+    font-size: 30px;
+  }
+  .cert-container {
+    grid-template-columns: 1fr;
+  }
+  .hero-frame {
+    display: none;
+  }
+  .contact-card {
+    padding: 25px;
+  }
+  .contact-title {
+    font-size: 32px;
+  }
+  .contact-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .contact-label, .contact-value {
+    font-size: 18px;
+  }
+  .contact-value-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .contact-email-btn {
+    padding: 14px 40px;
+    font-size: 18px;
+  }
+  .back-top {
+    width: 42px;
+    height: 42px;
+    bottom: 25px;
+    right: 25px;
+  }
+  .trait-wrap {
+    justify-content: center;
+  }
+}
+  </style>
+</head>
+<body>
+<!-- 全域滑動進度條 -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- 獎狀燈箱 -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightClose">×</span>
+  <img class="lightbox-img" id="lightImg" src="" alt="Award Preview">
+</div>
+
+<!-- 複製成功提示彈窗 -->
+<div class="copy-toast" id="copyToast">Email copied to clipboard!</div>
+
+<!-- 頁面載入遮罩 -->
+<div class="load-mask" id="loadMask">
+  <div class="load-text">Loading Portfolio...</div>
+</div>
+
+<!-- 低干擾背景層（視差對象） -->
+<div class="bg-tech" id="bgLayer">
+  <div class="tech-line line-1"></div>
+  <div class="tech-line line-2"></div>
+  <div class="tech-line line-3"></div>
+  <div class="static-star" style="top: 12%; left: 8%;"></div>
+  <div class="static-star" style="top: 33%; left: 92%;"></div>
+  <div class="static-star" style="top: 55%; left: 14%;"></div>
+  <div class="static-star" style="top: 78%; left: 86%;"></div>
+  <div class="static-star" style="top: 42%; left: 48%;"></div>
+</div>
+
+<!-- 回到頂部按鈕 -->
+<a href="#" class="back-top" id="backTop">↑</a>
+
+<!-- 全屏開場首屏 -->
+<section class="hero-banner">
+  <div class="hero-frame frame-1"></div>
+  <div class="hero-frame frame-2"></div>
+
+  <h1 class="hero-title">黃梓謙 WONG CHI HIM</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-subtext">Hi! I am WONG CHI HIM. Welcome to my sci-fi personal portfolio website</p>
+
+  <div class="scroll-tip">Scroll down to explore ↓</div>
+</section>
+
+<!-- 導航欄（新增主題切換按鈕） -->
+<nav class="navbar">
+  <h2 class="nav-title">黃梓謙 WONG CHI HIM Personal Resume</h2>
+  <div class="nav-wrap">
+    <ul class="nav-menu">
+      <li><a href="#intro">Personal Info</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#edu">Study Plan</a></li>
+      <li><a href="#certificates">Awards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-switch" id="themeBtn">🌓</button>
+  </div>
+</nav>
+
+<!-- 個人資訊區塊 -->
+<section id="intro" class="section intro-section">
+  <div class="avatar-box">
+    <img src="https://i.postimg.cc/y8MsgjBR/IMG-8689.jpg" alt="黃梓謙 WONG CHI HIM profile photo">
+  </div>
+  <div class="info-text">
+    <h1>黃梓謙 WONG CHI HIM</h1>
+    <p>📍 Macau, China 999078</p>
+    <p>📞 68576895</p>
+    <p>📧 michaelwong5142@gmail.com</p>
+    <p>🎂 Date of Birth: 14/05/2009</p>
+    <div class="academic-tag">
+      Academic Ranking: Top 30% of whole grade
+    </div>
+  </div>
+</section>
+
+<!-- 自我簡介（精簡重點版）+ 個人特質 -->
+<section id="summary" class="section dark-bg">
+  <h2>Professional Summary</h2>
+  <div class="text-block">
+    <p>I am a disciplined student with strong adaptability and teamwork awareness. I excel in Economics, Accounting, Chinese, English and Portuguese, and maintain top 30% academic ranking in my grade. I am quick to absorb new knowledge and capable of handling heavy academic pressure independently.</p>
+    <p>I serve as class committee member and school basketball team core center, with rich experience in team coordination. I also keep learning economic theories by reading relevant books in spare time, preparing for my future economics-related university major.</p>
+  </div>
+  <div class="trait-wrap">
+    <span class="trait-tag">Self-disciplined</span>
+    <span class="trait-tag">Strong stress resistance</span>
+    <span class="trait-tag">Excellent teamwork</span>
+    <span class="trait-tag">Self-study economics materials</span>
+  </div>
+</section>
+
+<!-- 技能專長（運動補充校隊資訊） -->
+<section id="skills" class="section">
+  <h2>Skills & Abilities</h2>
+  <div class="skill-container">
+    <div class="skill-column">
+      <ul>
+        <li>Fluent trilingual: Chinese / English / Portuguese</li>
+        <li>Full proficiency in Microsoft Office Suite</li>
+        <li>Solid professional knowledge of Accounting & Economics</li>
+        <li>Excellent academic performance in core subjects</li>
+      </ul>
+    </div>
+    <div class="skill-column">
+      <ul>
+        <li>Core center of school basketball team, also play for external amateur club</li>
+        <li>Complete understanding of sports rules and sportsmanship</li>
+        <li>Class management & event coordination experience</li>
+        <li>Venue arrangement and event maintenance work</li>
+      </ul>
+    </div>
+  </div>
+  <!-- 動態進度條：籃球、長跑補充校隊背景 -->
+  <div class="skill-progress-wrap">
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Language (CN/EN/PT)</span>
+        <span>85%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="85"></div>
+      </div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Office Software</span>
+        <span>80%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="80"></div>
+      </div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Economics & Accounting</span>
+        <span>88%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="88"></div>
+      </div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Basketball (School Team Core Center + External Club)</span>
+        <span>90%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="90"></div>
+      </div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label">
+        <span>Long-distance Running (School Track Team)</span>
+        <span>86%</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" data-width="86"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 校內經歷 -->
+<section id="experience" class="section dark-bg">
+  <h2>School Experience</h2>
+  <div class="exp-card">
+    <h3>Student | CDSJ5 Macau, China Sep 2012 - Present</h3>
+    <h4>Class Leadership Roles</h4>
+    <ul>
+      <li>Form 4: Portuguese Class Representative. Assisted teachers with homework collection and led classmates in Portuguese oral practice.</li>
+      <li>Form 5: Class Monitor. Managed class affairs, passed information between teachers and students, and organized class activities.</li>
+    </ul>
+    <h4>School Basketball Team</h4>
+    <ul>
+      <li>Cleaned venues, collected rubbish, stored equipment and disinfected surfaces after every match.</li>
+      <li>Helped audiences locate restrooms and concession stands.</li>
+      <li>Improved shooting accuracy through targeted drills and applied coach feedback for continuous progress.</li>
+      <li>Promoted good sportsmanship, respect and fair play among all team members.</li>
+      <li>Recorded daily training progress to track team practice schedules.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 教育背景 + 升學志向 -->
+<section id="edu" class="section">
+  <h2>Education Background & University Study Plan</h2>
+  <div class="edu-content">
+    <p><strong>School:</strong> CDSJ5, Macau, China</p>
+    <p><strong>Expected Graduation:</strong> September 2026</p>
+    <p><strong>GCSE Subject:</strong> Economics</p>
+    <p><strong>Academic Performance:</strong> Top 30% of grade. Strong subjects: Economics, Accounting, Chinese, English, Portuguese</p>
+  </div>
+
+  <div class="plan-card">
+    <h3>Future Study Aspiration</h3>
+    <p>I aim to major in Economics at university. I am fascinated by market analysis, financial logic and economic operation, and I keep reading economic publications in spare time to build related knowledge foundation.</p>
+    <p>I plan to pursue undergraduate studies in Taiwan universities, systematically learn professional economic theories and accumulate practical experience in finance and market analysis.</p>
+  </div>
+</section>
+
+<!-- 獎狀證書區（新增圖片說明、點擊燈箱） -->
+<section id="certificates" class="section dark-bg">
+  <h2>Certificates & Awards</h2>
+  <div class="cert-container">
+    <div class="cert-item" data-img="https://i.postimg.cc/BZzdGttZ/IMG-9155.jpg">
+      <img src='https://i.postimg.cc/BZzdGttZ/IMG-9155.jpg' alt='Award Certificate'>
+      <p class="cert-desc">Academic Merit Award</p>
+    </div>
+    <div class="cert-item" data-img="https://i.postimg.cc/mDD6vGs9/IMG-9153.jpg">
+      <img src='https://i.postimg.cc/mDD6vGs9/IMG-9153.jpg' alt='Award Certificate'>
+      <p class="cert-desc">Basketball Inter-school Competition Certificate</p>
+    </div>
+    <div class="cert-item" data-img="https://i.postimg.cc/mDKfVrHg/IMG-9148.jpg">
+      <img src='https://i.postimg.cc/mDKfVrHg/IMG-9148.jpg' alt='Award Certificate'>
+      <p class="cert-desc">Language Proficiency Certificate</p>
+    </div>
+    <div class="cert-item" data-img="https://i.postimg.cc/YCtcdZhR/IMG-9148.jpg">
+      <img src='https://i.postimg.cc/YCtcdZhR/IMG-9148.jpg' alt='Award Certificate'>
+      <p class="cert-desc">Class Excellent Student Award</p>
+    </div>
+    <div class="cert-item" data-img="https://i.postimg.cc/4xPDqPcc/IMG-9151.jpg">
+      <img src='https://i.postimg.cc/4xPDqPcc/IMG-9151.jpg' alt='Award Certificate'>
+      <p class="cert-desc">Long-distance Running Track Event Certificate</p>
+    </div>
+    <div class="cert-item" data-img="https://i.postimg.cc/qRPSyZP2/IMG-9150.jpg">
+      <img src='https://i.postimg.cc/qRPSyZP2/IMG-9150.jpg' alt='Award Certificate'>
+      <p class="cert-desc">Economic Reading Competition Participation Award</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Me 聯絡區塊（新增複製郵箱按鈕） -->
+<section id="contact" class="contact-section">
+  <div class="contact-card">
+    <h2 class="contact-title">Contact Me</h2>
+    <div class="contact-divider"></div>
+
+    <div class="contact-row">
+      <span class="contact-label">Mobile</span>
+      <span class="contact-value">68576895</span>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Email</span>
+      <div class="contact-value-wrap">
+        <span class="contact-value">michaelwong5142@gmail.com</span>
+        <button class="copy-email-btn" id="copyBtn">Copy</button>
+      </div>
+    </div>
+    <div class="contact-row">
+      <span class="contact-label">Location</span>
+      <span class="contact-value contact-location">Macau, China</span>
+    </div>
+
+    <div class="contact-btn-wrap">
+      <a href="mailto:michaelwong5142@gmail.com" class="contact-email-btn">Send Me an Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- 頁尾（自動年份） -->
+<footer>
+  <p>© <span id="autoYear"></span> 黃梓謙 WONG CHI HIM | School ICT Assignment Portfolio Website</p>
+</footer>
+
+<script>
+// 1. 頁面載入動畫
+const loadMask = document.getElementById('loadMask');
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    loadMask.classList.add('load-hide');
+  }, 1200);
+});
+
+// 2. 頂部頁面滑動進度條
+const scrollProgress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const totalHeight = document.body.scrollHeight - window.innerHeight;
+  const percent = (scrollTop / totalHeight) * 100;
+  scrollProgress.style.width = percent + '%';
+});
+
+// 3. 回到頂部按鈕邏輯
+const backTopBtn = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 300){
+    backTopBtn.classList.add('show');
+  }else{
+    backTopBtn.classList.remove('show');
+  }
+});
+backTopBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+// 4. Email一鍵複製功能
+const copyBtn = document.getElementById('copyBtn');
+const copyToast = document.getElementById('copyToast');
+const targetMail = "michaelwong5142@gmail.com";
+copyBtn.addEventListener('click', async () => {
+  await navigator.clipboard.writeText(targetMail);
+  copyToast.classList.add('active');
+  setTimeout(() => copyToast.classList.remove('active'), 1800);
+});
+
+// 5. 技能進度條滾動觸發動畫
+const progressBars = document.querySelectorAll('.progress-bar');
+const skillSection = document.getElementById('skills');
+let progressAnimate = false;
+window.addEventListener('scroll', () => {
+  const sectionTop = skillSection.getBoundingClientRect().top;
+  if(sectionTop < window.innerHeight - 100 && !progressAnimate){
+    progressAnimate = true;
+    progressBars.forEach(bar => {
+      const width = bar.dataset.width;
+      bar.style.width = width + '%';
+    })
+  }
+});
+
+// 6. 低幅度滑鼠視差背景（不眼花）
+const bgLayer = document.getElementById('bgLayer');
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX - window.innerWidth / 2) / 80;
+  const y = (e.clientY - window.innerHeight / 2) / 80;
+  bgLayer.style.transform = `translate(${x}px, ${y}px)`;
+})
+
+// 7. 導航平滑滾動
+document.querySelectorAll('.nav-menu a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href');
+    const targetBlock = document.querySelector(targetId);
+    targetBlock.scrollIntoView({
+      behavior: "smooth"
+    });
+  })
+})
+
+// 8. 深色/淺色主題切換
+const themeBtn = document.getElementById('themeBtn');
+const bodyEl = document.body;
+themeBtn.addEventListener('click', ()=>{
+  bodyEl.classList.toggle('light-mode');
+  themeBtn.innerText = bodyEl.classList.contains('light-mode') ? "🌙" : "🌓";
+})
+
+// 9. 獎狀燈箱放大預覽
+const lightbox = document.getElementById('lightbox');
+const lightImg = document.getElementById('lightImg');
+const lightClose = document.getElementById('lightClose');
+const certItems = document.querySelectorAll('.cert-item');
+certItems.forEach(item=>{
+  item.addEventListener('click', ()=>{
+    const imgSrc = item.dataset.img;
+    lightImg.src = imgSrc;
+    lightbox.classList.add('active');
+  })
+})
+// 關閉燈箱
+lightbox.addEventListener('click', (e)=>{
+  if(e.target === lightbox || e.target === lightClose){
+    lightbox.classList.remove('active');
+  }
+})
+// ESC關閉
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') lightbox.classList.remove('active');
+})
+
+// 10. 頁尾自動年份
+document.getElementById('autoYear').innerText = new Date().getFullYear();
+</script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
